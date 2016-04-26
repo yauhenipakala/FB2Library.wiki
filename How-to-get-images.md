@@ -16,7 +16,7 @@ public async Task<BitmapImage> ConvertToBitmapImage(byte[] image)
 }
 ```
 
-#### Get image from [book `ImageLine`](https://github.com/wcoder/FB2Library/wiki/How-make-book)
+#### Get image from [book `ImageLine`](https://github.com/wcoder/FB2Library/wiki/How-to-make-book)
 ```csharp
 // 
 var image = ((ImageLine)line);
