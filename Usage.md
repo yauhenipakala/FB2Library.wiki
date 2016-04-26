@@ -1,46 +1,33 @@
 ## Introduction
 
 Here is an example of loading FB2 file into FB2File class object:
-
-``` csharp
-private bool LoadFB2File(string fileName)
-{
-	try
-	{
-		Stream s = File.OpenRead(fileName);
-		ReadFB2FileStream(s);
-		s.Close();
-	}
-	catch (Exception)
-	{
-		return false;
-	}
-	return true;
-}
-```
-
+#### Read from `Stream`
 ```csharp
-private void ReadFB2FileStream(Stream s)
+private async Task ReadFB2FileStreamAsync(Stream stream)
 {
-	XmlReaderSettings settings = new XmlReaderSettings
+	// setup
+	var readerSettings = new XmlReaderSettings
 	{
-		ValidationType = ValidationType.None,
-		ProhibitDtd = false
+		DtdProcessing = DtdProcessing.Ignore
 	};
-	XDocument fb2Document = null;
-	using (XmlReader reader = XmlReader.Create(s, settings))
-	{
-		fb2Document = XDocument.Load(reader,LoadOptions.PreserveWhitespace);
-		reader.Close();
-	}
-	FB2File file = new FB2File();
+	var loadSettings = new XmlLoadSettings(readerSettings);
+
 	try
 	{
-		file.Load(fb2Document,false);
+		// reading
+		FB2File file = await new FB2Reader().ReadAsync(stream, loadSettings);
 	}
 	catch (Exception ex)
 	{
-		Console.WriteLine(string.Format("Error loading file : {0}",ex.Message));
+		Debug.WriteLine(string.Format("Error loading file : {0}", ex.Message));
 	}
 }
+```
+
+#### Read from `string`
+```csharp
+// ... reading xml file and get string to `xml` ...
+
+// read fb2 file as a string
+FB2File file = await new FB2Reader().ReadAsync(xml)
 ```
