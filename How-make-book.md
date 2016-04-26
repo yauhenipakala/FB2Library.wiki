@@ -1,3 +1,4 @@
+* [How to get images for book](https://github.com/wcoder/FB2Library/wiki/How-to-get-images)
 
 Create files:
 ```csharp
@@ -164,7 +165,6 @@ protected virtual void AddTextLine(string text)
 	_lines.Add(new TextLine { Text = text });
 }
 ```
-
 
 
 
